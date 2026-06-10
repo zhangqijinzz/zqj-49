@@ -70,16 +70,6 @@ export const Modal: React.FC<ModalProps> = ({
   className,
   closeOnOverlayClick = true,
 }) => {
-  // 弹窗未打开时不渲染任何内容
-  if (!open) return null;
-
-  /** 处理遮罩层点击 */
-  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget && closeOnOverlayClick) {
-      onClose();
-    }
-  };
-
   /** 处理 ESC 键关闭 */
   React.useEffect(() => {
     if (!open) return;
@@ -105,6 +95,16 @@ export const Modal: React.FC<ModalProps> = ({
       document.body.style.overflow = originalOverflow;
     };
   }, [open]);
+
+  /** 处理遮罩层点击 */
+  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget && closeOnOverlayClick) {
+      onClose();
+    }
+  };
+
+  // 弹窗未打开时不渲染任何内容（必须在所有 Hooks 之后）
+  if (!open) return null;
 
   return (
     // 遮罩层
